@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Live Flight Tracker ✈️
+
+A real-time flight tracking application built with Next.js and the OpenSky Network API. This application allows users to view live flight data and search for specific flights currently in the air.
+
+## Features
+
+- **Live Data**: Fetches real-time ADS-B radar tracking data directly from the OpenSky Network without needing an API key.
+- **Default View**: By default, it automatically shows planes that are currently approaching/landing near Barcelona (LEBL) within a 20km radius.
+- **Flight Search**: Search for any active flight globally by its Callsign (e.g., `BAW` for British Airways, or specific flights like `VLG55RF`).
+- **Airline Resolution**: Automatically resolves 3-letter ICAO callsigns into human-readable airline names for major global airlines.
+
+## Tech Stack
+
+- **Framework**: [Next.js](https://nextjs.org/)
+- **Language**: TypeScript
+- **Styling**: Vanilla CSS Modules
+- **Data Source**: [OpenSky Network REST API](https://opensky-network.org/apidoc/rest.html)
 
 ## Getting Started
 
-First, run the development server:
+Follow these instructions to get the application running on your local machine.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Prerequisites
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Node.js
+- npm (Node Package Manager)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Installation & Launch
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-## Learn More
+2. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+3. **View the app**:
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Important Note on Data Limitations
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Because this app utilizes the free, anonymous tier of the OpenSky Network, it provides live radar "state vectors" rather than commercial flight schedules. Therefore:
+- The "Time" displayed is the exact timestamp of the last received radar ping.
+- "Origin" and "Destination" are generalized based on the country of registration and current flight altitude status (In Air vs On Ground).
